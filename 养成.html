@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>联通沃派 · 有梦有方向 | 青春成长纪事</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            /* 调整为更红的渐变底色 */
+            background: linear-gradient(145deg, #FFE0D0 0%, #FFC0B0 100%);
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        /* 主容器 & 开始界面 */
+        .game-wrapper {
+            max-width: 620px;
+            width: 100%;
+            margin: 0 auto;
+            transition: all 0.3s;
+        }
+
+        .game-container {
+            background: rgba(255, 248, 240, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 52px 40px 52px 40px;
+            /* 阴影和边框更红 */
+            box-shadow: 0 20px 40px rgba(180, 40, 10, 0.25), inset 0 1px 0 rgba(255,255,210,0.6);
+            overflow: hidden;
+            padding: 20px 18px 28px;
+            border: 1px solid #FF8060;
+        }
+
+        /* 开始界面 - 可爱登场 */
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 更红的径向渐变 */
+            background: radial-gradient(circle at 20% 30%, #FFC0B0, #FF6040);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+            transition: opacity 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .start-card {
+            background: #FFFBF4ee;
+            border-radius: 70px 40px 70px 40px;
+            max-width: 340px;
+            width: 80%;
+            padding: 40px 24px 48px;
+            text-align: center;
+            /* 更深的红阴影 */
+            box-shadow: 0 30px 40px rgba(120, 20, 0, 0.35);
+            border: 2px solid #FF6040;
+            transform: scale(1);
+            animation: gentlePop 0.4s ease;
+        }
+        @keyframes gentlePop {
+            0% { transform: scale(0.96); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .start-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            /* 更红的渐变文字 */
+            background: linear-gradient(135deg, #D62E0A, #FF7040);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .start-slogan {
+            font-size: 1rem;
+            /* 更红的文字色 */
+            color: #A63916;
+            font-weight: 600;
+            margin: 12px 0;
+        }
+        .start-btn {
+            /* 更红的按钮底色 */
+            background: #FF6030;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            /* 更深的红阴影 */
+            box-shadow: 0 6px 0 #932F0A;
+            cursor: pointer;
+            transition: 0.07s linear;
+            width: 70%;
+        }
+        .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #932F0A; }
+
+        /* 品牌头 */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .brand-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            /* 更红的品牌渐变 */
+            background: linear-gradient(135deg, #D6390A, #FF8050);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .brand-logo::before { content: "📱"; font-size: 1.4rem; background: none; -webkit-background-clip: unset; /* 更红的图标色 */ color: #D62E0A; }
+        .brand-slogan {
+            font-size: 0.7rem;
+            /* 更红的背景色 */
+            background: #FFDFCFb3;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 40px;
+            /* 更红的文字色 */
+            color: #B0532A;
+        }
+
+        /* 数值面板 进度条版 */
+        .stats-panel {
+            /* 更红的面板底色 */
+            background: #FFE8E0;
+            border-radius: 48px;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 0 1px #FFB090, 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .stat-item {
+            margin-bottom: 8px;
+        }
+        .stat-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 600;
+            /* 更红的文字色 */
+            color: #8A3B1A;
+            margin-bottom: 4px;
+        }
+        .progress-bar-bg {
+            /* 更红的进度条背景 */
+            background: #FFC8B4;
+            border-radius: 20px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            /* 更红的进度条填充 */
+            background: #FF7040;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.2s ease;
+        }
+        .stat-value {
+            font-weight: 800;
+            /* 更红的数值色 */
+            color: #B22B0A;
+        }
+
+        /* AI助手区域 */
+        .assistant-area {
+            /* 更红的助手区域底色 */
+            background: #FFD0C0;
+            border-radius: 32px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            /* 更红的左侧边框 */
+            border-left: 8px solid #FF7030;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+        .assistant-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .avatar {
+            /* 更红的头像底色 */
+            background: #FFA070;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        .ai-name {
+            font-weight: 800;
+            /* 更红的AI名称色 */
+            color: #AC3E14;
+        }
+        .assistant-msg {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            /* 更红的消息背景 */
+            background: #FFF0E8;
+            padding: 8px 12px;
+            border-radius: 24px;
+            /* 更红的消息文字色 */
+            color: #592A11;
+        }
+
+        /* 地图 */
+        .map-title {
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+            /* 更红的地图标题色 */
+            color: #A94114;
+        }
+        .locations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+            justify-content: center;
+        }
+        .loc-btn {
+            /* 更红的地点按钮底色 */
+            background: #FEC0A8;
+            border: 1px solid #FF8050;
+            border-radius: 60px;
+            padding: 8px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            /* 更红的地点文字色 */
+            color: #613013;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.08s linear;
+            min-height: 44px;
+        }
+        .loc-btn:active { transform: scale(0.96); background: #FFB080; }
+        .loc-btn.active { 
+            /* 更红的激活态 */
+            background: #FF7040; 
+            border-color: #FF5000; 
+            color: white; 
+            box-shadow: 0 0 6px #FF7040; 
+        }
+
+        /* 事件卡片 */
+        .event-card {
+            /* 更红的事件卡片底色 */
+            background: #FFF0E8;
+            border-radius: 44px;
+            padding: 20px 18px;
+            margin: 12px 0 18px;
+            border: 1px solid #FFB090;
+            transition: box-shadow 0.2s, border 0.1s;
+        }
+        .special-event-card {
+            /* 更红的特殊事件边框 */
+            border: 2px solid #FF5000;
+            box-shadow: 0 0 0 2px rgba(255, 80, 0, 0.2), 0 6px 18px rgba(255, 80, 0, 0.2);
+            background: #FFEEE2;
+            position: relative;
+        }
+        .special-event-card::after {
+            content: "✨✨";
+            position: absolute;
+            top: -6px;
+            right: 12px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        .event-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            /* 更红的事件标题色 */
+            color: #B23508;
+        }
+        .event-desc {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            /* 更红的事件描述色 */
+            color: #5F3018;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-btn {
+            /* 更红的选项按钮底色 */
+            background: #FFE8E0;
+            border: none;
+            border-radius: 60px;
+            padding: 12px 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            /* 更红的选项文字色 */
+            color: #7A3618;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.08s;
+            /* 更红的左侧边框 */
+            border-left: 6px solid #FF8050;
+            min-height: 52px;
+        }
+        .option-btn:active { background: #FFD0B0; transform: scale(0.99); }
+        .opt-tag {
+            /* 更红的标签底色 */
+            background: #FFC8B0;
+            border-radius: 30px;
+            padding: 2px 10px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            /* 更红的标签文字色 */
+            color: #A93608;
+        }
+
+        .branch-hint {
+            /* 更红的提示框底色 */
+            background: #FFD8C8;
+            border-radius: 28px;
+            padding: 8px 12px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            /* 更红的提示文字色 */
+            color: #9B451C;
+            animation: fadeShake 0.3s ease;
+        }
+
+        @keyframes fadeShake {
+            0% { opacity: 0; transform: translateX(-4px);}
+            100% { opacity: 1; transform: translateX(0);}
+        }
+
+        .progress-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .round-progress {
+            flex:1;
+            /* 更红的回合进度背景 */
+            background: #FFD0B8;
+            border-radius: 20px;
+            height: 8px;
+        }
+        .round-fill {
+            /* 更红的回合进度填充 */
+            background: #FF5F2C;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+        }
+        .reset-area {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .reset-btn, .archive-btn {
+            /* 更红的重置/存档按钮底色 */
+            background: #FFB090;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 60px;
+            /* 更红的按钮文字色 */
+            color: #5E260C;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .footer-brand {
+            font-size: 0.6rem;
+            text-align: center;
+            margin-top: 20px;
+            /* 更红的页脚文字色 */
+            color: #AD6C48;
+        }
+
+        /* 飘字动画 */
+        .float-number {
+            position: fixed;
+            pointer-events: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 2000;
+            animation: floatUp 0.8s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0px); }
+            100% { opacity: 0; transform: translateY(-35px); }
+        }
+        .toast-confirm {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            /* 更红的提示框背景 */
+            background: #3c1a12e6;
+            color: #FFE0D0;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            z-index: 1200;
+        }
+        @media (max-width: 500px) {
+            .game-container { padding: 14px; }
+            .loc-btn { padding: 6px 10px; font-size: 0.7rem;}
+            .option-btn { padding: 10px 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="start-screen" id="startScreen">
+    <div class="start-card">
+        <div class="start-logo">联通沃派</div>
+        <div class="start-slogan">✨ 有梦·有方向 ✨</div>
+        <div class="start-desc">浩渺行无极，扬帆但信风<br>因果联动·成就标签·稀有奇遇</div>
+        <button class="start-btn" id="startGameBtn">🚀 即刻出发</button>
+        <div style="margin-top: 20px; font-size: 0.7rem;">校园多剧情养成 | 隐藏事件 | 成长档案</div>
+    </div>
+</div>
+
+<div class="game-wrapper" id="gameWrapper" style="display: none;">
+    <div class="game-container">
+        <div class="brand-header"><div class="brand-logo">联通沃派 · 青春同行</div><div class="brand-slogan">有梦·有方向 —— 新青年，新科技，新成长</div></div>
+
+        <!-- 数值面板 带进度条 -->
+        <div class="stats-panel" id="statsPanel">
+            <div class="stat-item"><div class="stat-meta"><span>📚 学业</span><span id="statAcadVal">65</span></div><div class="progress-bar-bg"><div class="progress-fill" id="acadFill" style="width:65%"></div></div></div>
+            <div class="stat-item"><div class="stat-meta"><span>👥 社交</span><span id="statSocVal">60</span></div><div class="progress-bar-bg"><div class="progress-fill" id="socFill" style="width:60%"></div></div></div>
+            <div class="stat-item"><div class="stat-meta"><span>💡 创新</span><span id="statInnVal">55</span></div><div class="progress-bar-bg"><div class="progress-fill" id="innFill" style="width:55%"></div></div></div>
+            <div class="stat-item"><div class="stat-meta"><span>⚡ 活力</span><span id="statVitalVal">65</span></div><div class="progress-bar-bg"><div class="progress-fill" id="vitalFill" style="width:65%"></div></div></div>
+        </div>
+
+        <div class="assistant-area"><div class="assistant-header"><div class="avatar">🧭✨</div><div class="ai-name">沃派小优 · 成长领航员</div></div><div class="assistant-msg" id="aiMessage">嗨！我是小优～ 每个回合切换地点后选择事件，选项会影响属性&剧情走向。连续去同一地点有额外加成，还有机会触发奇遇！</div></div>
+
+        <div class="map-title">📍 校园地图 · 每回合可切换1次地点</div>
+        <div class="locations" id="locationMap">
+            <div class="loc-btn" data-loc="library">📖 图书馆</div><div class="loc-btn" data-loc="classroom">🏛️ 教学楼</div><div class="loc-btn" data-loc="lab">🧪 AI创新空间</div><div class="loc-btn" data-loc="activity">🎸 青创社据点</div><div class="loc-btn" data-loc="dorm">🏠 宿舍小窝</div>
+        </div>
+
+        <div class="event-card" id="eventCard"><div class="event-title" id="eventTitle">🌱 新手引导剧情</div><div class="event-desc" id="eventDesc">欢迎来到联通沃派校园！每个选择都会影响成长轨迹，可切换地点触发不同事件。小优会一直陪伴~</div><div class="options" id="optionsContainer"></div><div class="branch-hint" id="branchHint"></div></div>
+
+        <div class="progress-area"><span style="font-size:0.7rem;">📆 成长回合</span><div class="round-progress"><div class="round-fill" id="roundFill"></div></div><span id="roundText">0/14</span></div>
+        <div class="reset-area"><button class="reset-btn" id="resetBtn">🔄 完全重置</button><button class="archive-btn" id="loadArchiveBtn">📀 回到存档点</button></div>
+        <div class="footer-brand">联通沃派 | 通通校园AI·云盘·AI视频彩铃 | 快乐包权益</div>
+    </div>
+</div>
+
+<script>
+    // —————————— 游戏核心逻辑（因果联动、成就、存档、特殊分级）——————————
+    let gameState = {
+        stats: { academic: 65, social: 60, innovation: 55, vitality: 65 },
+        actionsTaken: 0, maxActions: 14, ended: false,
+        // 因果&计数标记
+        flags: { 
+            libraryKindness: false, labEventCount: 0, activityBusinessCount: 0, 
+            specialEventTotal: 0, helpActionCount: 0,
+            // 新增剧情标记
+            libraryCompete: false, classroomLate: false, dormGift: false,
+            activityWin: false, labFail: false
+        },
+        lastLocation: null, consecutiveBonus: 0,  // 连续加成
+        switchedThisRound: false,   // 回合内是否已切换地点
+        achievementTags: { 
+            wonderCollector: false, warmCompanion: false, 
+            // 新增成就
+            academicMaster: false, socialStar: false, innovationGenius: false,
+            vitalityKing: false, allRound: false
+        },
+        eventHistory: []   // 存储关键事件名用于档案
+    };
+    let currentLocation = "library";
+    let currentEventObj = null;
+    let isSpecialActive = false;  // 当前是否是特殊/稀有事件
+    let archivePoint = null;      // 存档点（第7回合自动存）
+    let confirmPopupEnabled = false; // 关闭首次确认弹窗，优化流程
+
+    // ---------- 丰富事件库（扩展剧情+多分支因果）----------
+    const baseEvents = {
+        library: [
+            { 
+                id:"lib1", title:"📖 占座风波", 
+                desc:"阳光透过落地窗，你找到座位邻桌却堆满书占座。", 
+                options:[
+                    { text:"🎧 戴耳机专注，用联通云盘看课件", effects:{academic:5, vitality:-1}, type:"学术", setFlag:null, help:false },
+                    { text:"💬 友善提醒并递便签", effects:{social:4, academic:1}, type:"社交", setFlag:"libraryKindness", help:true }
+                ]
+            },
+            { 
+                id:"lib2", title:"📚 学霸资料共享", 
+                desc:"上次友善提醒的同学主动分享独门笔记。", 
+                options:[
+                    { text:"🤝 一起整理，同步云盘", effects:{academic:5, social:3}, type:"学术", help:true, condition:{flag:"libraryKindness"} },
+                    { text:"📖 独自研读", effects:{academic:6, vitality:-1}, type:"学术" }
+                ]
+            },
+            {
+                id:"lib3", title:"🏆 图书馆学习挑战赛",
+                desc:"联通沃派联合图书馆发起学习打卡挑战赛，连续7天打卡可获流量奖励。",
+                options:[
+                    { text:"📝 报名参赛，每日打卡", effects:{academic:8, vitality:-2}, type:"学术", setFlag:"libraryCompete", help:false },
+                    { text:"🤝 拉上同学组队参赛", effects:{academic:5, social:5, vitality:-1}, type:"社交", help:true }
+                ]
+            },
+            {
+                id:"lib4", title:"📖 深夜图书馆闭馆",
+                desc:"专注学习错过闭馆时间，图书馆只剩你一人，门禁已锁。",
+                options:[
+                    { text:"📱 用沃派电话卡联系管理员", effects:{social:3, vitality:-2}, type:"社交", help:false },
+                    { text:"🔍 寻找应急通道（小心安保）", effects:{vitality:4, academic:-1}, type:"活力", help:false }
+                ],
+                condition: { minRound: 5 }
+            }
+        ],
+        classroom: [
+            { 
+                id:"cls1", title:"🏫 课堂展示", 
+                desc:"小组作业展示AI应用，时间紧迫。", 
+                options:[
+                    { text:"✨ 使用通通校园AI辅助", effects:{innovation:6, academic:2}, type:"创新" },
+                    { text:"👥 组织组员头脑风暴", effects:{social:5, innovation:2}, type:"社交", help:true }
+                ]
+            },
+            {
+                id:"cls2", title:"⏰ 上课迟到",
+                desc:"早上起晚错过早八课，辅导员在教室门口查考勤。",
+                options:[
+                    { text:"🙇 诚恳道歉并说明原因", effects:{social:3, academic:-1}, type:"社交", setFlag:"classroomLate", help:true },
+                    { text:"🚶 悄悄从后门溜进教室", effects:{vitality:2, academic:-2}, type:"活力", help:false }
+                ]
+            },
+            {
+                id:"cls3", title:"📝 随堂测验",
+                desc:"老师临时发起随堂测验，涵盖你没复习的知识点。",
+                options:[
+                    { text:"📖 凭实力答题（诚实）", effects:{academic:3, vitality:-1}, type:"学术", help:true },
+                    { text:"🤫 偷看邻桌答案（冒险）", effects:{academic:5, social:-3}, type:"学术", help:false }
+                ],
+                condition: { minRound: 3 }
+            },
+            {
+                id:"cls4", title:"🧑‍🏫 教授的AI课题",
+                desc:"专业课教授发布AI创新课题，优秀作品可获沃派奖学金。",
+                options:[
+                    { text:"💡 独立完成，挑战高难度", effects:{innovation:8, academic:4, vitality:-3}, type:"创新", help:false },
+                    { text:"👥 组队协作，分工完成", effects:{innovation:5, social:5, academic:2}, type:"社交", help:true }
+                ],
+                condition: { minInnovation: 60 }
+            }
+        ],
+        lab: [
+            { 
+                id:"lab1", title:"🧪 AI黑客松", 
+                desc:"联通沃派AI工坊黑客松，挑战创新极限。", 
+                options:[
+                    { text:"🚀 冲击冠军（+创新/社交）", effects:{innovation:7, social:3, vitality:-1}, type:"创新", setFlag:"labEventInc", help:false },
+                    { text:"🎨 观摩学习", effects:{innovation:4, social:2}, type:"创新" }
+                ]
+            },
+            {
+                id:"lab2", title:"⚠️ 实验数据出错",
+                desc:"AI模型训练数据出现偏差，导致实验结果完全错误。",
+                options:[
+                    { text:"🔍 从头排查，修正数据", effects:{innovation:4, academic:3, vitality:-2}, type:"创新", setFlag:"labFail", help:true },
+                    { text:"🤝 求助实验室学长", effects:{social:4, innovation:2, vitality:-1}, type:"社交", help:true }
+                ],
+                condition: { minRound: 4 }
+            },
+            {
+                id:"lab3", title:"🤝 企业合作项目",
+                desc:"联通研究院到实验室招募合作项目成员，需展示创新能力。",
+                options:[
+                    { text:"✨ 展示自研AI应用", effects:{innovation:9, social:2}, type:"创新", help:false },
+                    { text:"📝 组队展示团队项目", effects:{innovation:5, social:6}, type:"社交", help:true }
+                ],
+                condition: { minInnovation: 70 }
+            }
+        ],
+        activity: [
+            { 
+                id:"act1", title:"🎸 青创社商业模拟赛", 
+                desc:"模拟创业路演，现场气氛火热。", 
+                options:[
+                    { text:"🏆 组队参赛", effects:{innovation:6, social:4}, type:"创新", setFlag:"activityBusiness", help:false },
+                    { text:"🎤 做主持", effects:{social:5, vitality:2}, type:"社交" }
+                ]
+            },
+            {
+                id:"act2", title:"🎉 沃派校园音乐节",
+                desc:"青创社联合联通举办校园音乐节，需要志愿者协助组织。",
+                options:[
+                    { text:"🎵 负责舞台统筹", effects:{social:7, vitality:-1}, type:"社交", setFlag:"activityWin", help:true },
+                    { text:"📷 担任摄影记录", effects:{innovation:4, social:3}, type:"创新", help:false }
+                ],
+                condition: { minRound: 2 }
+            },
+            {
+                id:"act3", title:"💼 创业融资路演",
+                desc:"青创社对接天使投资人，有机会获得创业启动资金。",
+                options:[
+                    { text:"🗣️ 主讲路演PPT", effects:{social:8, innovation:3}, type:"社交", help:false },
+                    { text:"📊 负责数据分析", effects:{academic:6, innovation:4}, type:"学术", help:true }
+                ],
+                condition: { minSocial: 70 }
+            }
+        ],
+        dorm: [
+            { 
+                id:"dorm1", title:"🏠 深夜谈心", 
+                desc:"室友聊未来与压力，充满温情。", 
+                options:[
+                    { text:"💬 分享鼓励", effects:{social:5, vitality:3}, type:"社交", help:true },
+                    { text:"📖 默默学习", effects:{academic:4, vitality:-1}, type:"学术" }
+                ]
+            },
+            {
+                id:"dorm2", title:"🎁 室友生日",
+                desc:"今天是室友生日，大家计划偷偷准备惊喜。",
+                options:[
+                    { text:"🎂 策划生日惊喜", effects:{social:6, vitality:-1}, type:"社交", setFlag:"dormGift", help:true },
+                    { text:"📦 用沃派快递送礼物", effects:{social:4, vitality:1}, type:"社交", help:false }
+                ],
+                condition: { minRound: 1 }
+            },
+            {
+                id:"dorm3", title:"😷 宿舍有人感冒",
+                desc:"换季降温，室友感冒发烧，需要照顾。",
+                options:[
+                    { text:"❤️ 帮忙买药送水", effects:{social:7, vitality:-2}, type:"社交", help:true },
+                    { text:"📱 用沃派健康咨询医生", effects:{innovation:3, social:4}, type:"创新", help:true }
+                ],
+                condition: { minSocial: 60 }
+            },
+            {
+                id:"dorm4", title:"🎮 宿舍游戏夜",
+                desc:"周末晚上，室友提议一起玩联机游戏放松。",
+                options:[
+                    { text:"🎮 加入游戏组队", effects:{vitality:6, academic:-2}, type:"活力", help:false },
+                    { text:"📚 边玩边背单词（劳逸结合）", effects:{academic:3, vitality:3, social:2}, type:"学术", help:true }
+                ],
+                condition: { minVitality: 70 }
+            }
+        ]
+    };
+
+    // 普通特殊事件池(20%概率，扩展内容)
+    const commonSpecial = [
+        { id:"sp1", title:"🎁 沃派快乐包升级", desc:"联通权益加码！额外获得视频会员+奶茶券。", options:[{ text:"🎉 领取并分享好友", effects:{social:4, vitality:3}, type:"社交", help:true }] },
+        { id:"sp2", title:"🤖 AI体验官内测", desc:"受邀体验“通通校园AI”新功能。", options:[{ text:"✨ 认真反馈", effects:{innovation:6, academic:2}, type:"创新" }] },
+        { id:"sp3", title:"📱 沃派新卡首发", desc:"联通推出新款校园卡，含超大流量+AI权益。", options:[{ text:"💳 办理新卡并推荐同学", effects:{social:7, innovation:2}, type:"社交", help:true }] },
+        { id:"sp4", title:"🎓 学长经验分享会", desc:"优秀毕业学长返校分享求职/创业经验。", options:[{ text:"📝 提问交流", effects:{academic:5, social:4}, type:"学术", help:true }] },
+        { id:"sp5", title:"🎁 随机幸运礼包", desc:"沃派盲盒抽奖，抽到流量/会员/周边奖励。", options:[{ text:"🎲 参与抽奖", effects:{vitality:5, random:true}, type:"活力", help:false }] }
+    ];
+
+    // 稀有隐藏事件池(8%概率，扩展条件)
+    const rareSpecial = [
+        { id:"rare1", title:"🏅 沃派奖学金评选", desc:"学业拔尖，获邀参加校长奖学金答辩。", options:[{ text:"🎓 全力以赴", effects:{academic:8, innovation:4}, type:"学术", need:{academic:80, labEventCount:3} }] },
+        { id:"rare2", title:"💼 校园创业孵化名额", desc:"青创社推荐你加入联通创业扶持计划。", options:[{ text:"🚀 申请孵化", effects:{innovation:8, social:5}, type:"创新", need:{innovation:75, activityBusinessCount:1} }] },
+        { id:"rare3", title:"🌟 沃派品牌代言人", desc:"联通选拔校园品牌代言人，曝光度拉满。", options:[{ text:"📸 报名参选", effects:{social:10, vitality:3}, type:"社交", need:{social:85, specialEventTotal:3} }] },
+        { id:"rare4", title:"🏆 全国AI创新大赛", desc:"代表学校参加联通杯全国AI创新大赛。", options:[{ text:"🚀 备战参赛", effects:{innovation:10, academic:5, vitality:-3}, type:"创新", need:{innovation:80, labEventCount:5} }] },
+        { id:"rare5", title:"🎓 保研/校招绿色通道", desc:"联通为优秀学子提供保研推荐信/校招直通卡。", options:[{ text:"📝 申请资格", effects:{academic:7, social:6}, type:"学术", need:{academic:90, helpActionCount:10} }] }
+    ];
+
+    // 辅助函数: 触发飘字
+    function showFloatNumber(value, x, y) { 
+        let div=document.createElement('div'); 
+        div.className='float-number'; 
+        div.innerText=(value>0?`+${value}`:`${value}`); 
+        div.style.color=value>0?'#2C7A1F':'#C23B0A'; 
+        div.style.left=x+'px'; 
+        div.style.top=y+'px'; 
+        document.body.appendChild(div); 
+        setTimeout(()=>div.remove(),800); 
+    }
+
+    // 更新UI数值进度条+飘字模拟（统一调用）
+    function updateStatsUI(prevStats=null) {
+        let s=gameState.stats;
+        document.getElementById('statAcadVal').innerText=s.academic; 
+        document.getElementById('acadFill').style.width=s.academic+'%';
+        document.getElementById('statSocVal').innerText=s.social; 
+        document.getElementById('socFill').style.width=s.social+'%';
+        document.getElementById('statInnVal').innerText=s.innovation; 
+        document.getElementById('innFill').style.width=s.innovation+'%';
+        document.getElementById('statVitalVal').innerText=s.vitality; 
+        document.getElementById('vitalFill').style.width=s.vitality+'%';
+        document.getElementById('roundText').innerText=`${gameState.actionsTaken}/${gameState.maxActions}`;
+        let percent=(gameState.actionsTaken/gameState.maxActions)*100; 
+        document.getElementById('roundFill').style.width=percent+'%';
+        
+        // 飘字效果
+        if(prevStats){ 
+            for(let k in s) { 
+                if(prevStats[k]!==s[k]) {
+                    let posX = event?.clientX || window.innerWidth/2;
+                    let posY = event?.clientY || 300;
+                    showFloatNumber(s[k]-prevStats[k], posX, posY);
+                }
+            } 
+        }
+
+        // 活力过低提醒（优化文案）
+        if(s.vitality<=30 && !gameState.lowVitalWarned){ 
+            gameState.lowVitalWarned=true; 
+            document.getElementById('branchHint').innerHTML="⚠️ 活力过低！使用沃派健康权益可领取免费体检券，记得劳逸结合~"; 
+            setTimeout(()=>{
+                if(document.getElementById('branchHint').innerHTML.includes("活力过低")) {
+                    document.getElementById('branchHint').innerHTML="";
+                }
+            },4000);
+        }
+
+        // 新增属性过高提示
+        if(s.academic>=90 && !gameState.achievementTags.academicMaster){
+            gameState.achievementTags.academicMaster=true;
+            document.getElementById('branchHint').innerHTML="🏆 学业大师！你的学业属性已突破90分，解锁学术成就~";
+            setTimeout(()=>document.getElementById('branchHint').innerHTML="", 5000);
+        }
+        if(s.social>=90 && !gameState.achievementTags.socialStar){
+            gameState.achievementTags.socialStar=true;
+            document.getElementById('branchHint').innerHTML="🌟 社交之星！你的社交属性已突破90分，解锁社交成就~";
+            setTimeout(()=>document.getElementById('branchHint').innerHTML="", 5000);
+        }
+    }
+
+    // 选择后应用数值，并记录成就计数（优化逻辑）
+    function applyEffectsAndRecord(opt) {
+        let eff=opt.effects, prev={...gameState.stats};
+        
+        // 随机奖励处理（特殊事件）
+        if(opt.random){
+            let randomVal = Math.floor(Math.random()*6) + 2; // 2-7随机值
+            eff.vitality = randomVal;
+            eff.academic = Math.floor(Math.random()*3);
+        }
+
+        // 应用属性变化（限制0-100）
+        if(eff.academic) gameState.stats.academic=Math.min(100,Math.max(0,gameState.stats.academic+eff.academic));
+        if(eff.social) gameState.stats.social=Math.min(100,Math.max(0,gameState.stats.social+eff.social));
+        if(eff.innovation) gameState.stats.innovation=Math.min(100,Math.max(0,gameState.stats.innovation+eff.innovation));
+        if(eff.vitality) gameState.stats.vitality=Math.min(100,Math.max(0,gameState.stats.vitality+eff.vitality));
+
+        // 标记计数
+        if(opt.help) gameState.flags.helpActionCount++;
+        if(opt.setFlag==='libraryKindness') gameState.flags.libraryKindness=true;
+        if(opt.setFlag==='labEventInc') gameState.flags.labEventCount++;
+        if(opt.setFlag==='activityBusiness') gameState.flags.activityBusinessCount++;
+        if(opt.setFlag==='libraryCompete') gameState.flags.libraryCompete=true;
+        if(opt.setFlag==='classroomLate') gameState.flags.classroomLate=true;
+        if(opt.setFlag==='dormGift') gameState.flags.dormGift=true;
+        if(opt.setFlag==='activityWin') gameState.flags.activityWin=true;
+        if(opt.setFlag==='labFail') gameState.flags.labFail=true;
+        
+        if(isSpecialActive) gameState.flags.specialEventTotal++;
+
+        // 更新UI
+        updateStatsUI(prev);
+
+        // 成就判定（扩展）
+        if(gameState.flags.specialEventTotal>=5) gameState.achievementTags.wonderCollector=true;
+        if(gameState.flags.helpActionCount>=8) gameState.achievementTags.warmCompanion=true;
+        if(gameState.stats.academic>=90) gameState.achievementTags.academicMaster=true;
+        if(gameState.stats.social>=90) gameState.achievementTags.socialStar=true;
+        if(gameState.stats.innovation>=90) gameState.achievementTags.innovationGenius=true;
+        if(gameState.stats.vitality>=90) gameState.achievementTags.vitalityKing=true;
+        
+        // 全属性80+解锁全能成就
+        if(gameState.stats.academic>=80 && gameState.stats.social>=80 && 
+           gameState.stats.innovation>=80 && gameState.stats.vitality>=80){
+            gameState.achievementTags.allRound=true;
+        }
+
+        // 记录关键历史（优化存储）
+        gameState.eventHistory.unshift({
+            name:currentEventObj.title, 
+            round:gameState.actionsTaken+1,
+            stats: {...gameState.stats}
+        }); 
+        if(gameState.eventHistory.length>10) gameState.eventHistory.pop();
+
+        // 回合结束时存档点（第7回合）
+        if(gameState.actionsTaken===7 && !archivePoint) {
+            archivePoint=JSON.parse(JSON.stringify(gameState));
+            // 存档提示
+            document.getElementById('aiMessage').innerHTML="📥 自动存档成功！已保存第7回合进度，可随时恢复~";
+            setTimeout(()=>{
+                document.getElementById('aiMessage').innerHTML="回合推进！地图事件已刷新，连续去同一地点加成生效！小优提醒：别忘记探索不同地点~";
+            }, 3000);
+        }
+    }
+
+    // 生成每回合事件 (优化概率+条件判断)
+    function generateEventByLocation(loc){
+        if(gameState.ended) return null;
+        
+        let specialRoll=Math.random();
+        let isRare=false;
+
+        // 8%稀有事件概率（提升）
+        if(specialRoll<0.08){ 
+            let rareCandidates=rareSpecial.filter(ev=>{
+                if(ev.options[0]?.need){
+                    let n=ev.options[0].need;
+                    if(n.academic && gameState.stats.academic<n.academic) return false;
+                    if(n.labEventCount && gameState.flags.labEventCount<n.labEventCount) return false;
+                    if(n.innovation && gameState.stats.innovation<n.innovation) return false;
+                    if(n.activityBusiness && gameState.flags.activityBusinessCount<n.activityBusiness) return false;
+                    if(n.social && gameState.stats.social<n.social) return false;
+                    if(n.specialEventTotal && gameState.flags.specialEventTotal<n.specialEventTotal) return false;
+                }
+                return true;
+            });
+            if(rareCandidates.length){ 
+                isRare=true; 
+                isSpecialActive=true; 
+                return JSON.parse(JSON.stringify(rareCandidates[Math.floor(Math.random()*rareCandidates.length)])); 
+            }
+        }
+
+        // 20%普通特殊事件概率（提升）
+        if(specialRoll<0.28 && !isRare){ 
+            isSpecialActive=true; 
+            return JSON.parse(JSON.stringify(commonSpecial[Math.floor(Math.random()*commonSpecial.length)])); 
+        }
+
+        // 普通事件（过滤条件）
+        isSpecialActive=false;
+        let pool=baseEvents[loc]||baseEvents.library;
+        
+        // 过滤符合条件的普通事件
+        let validEvents = pool.filter(ev=>{
+            // 回合条件
+            if(ev.condition?.minRound && gameState.actionsTaken < ev.condition.minRound) return false;
+            // 属性条件
+            if(ev.condition?.minInnovation && gameState.stats.innovation < ev.condition.minInnovation) return false;
+            if(ev.condition?.minSocial && gameState.stats.social < ev.condition.minSocial) return false;
+            if(ev.condition?.minAcademic && gameState.stats.academic < ev.condition.minAcademic) return false;
+            if(ev.condition?.minVitality && gameState.stats.vitality < ev.condition.minVitality) return false;
+            // 标记条件
+            if(ev.condition?.flag && !gameState.flags[ev.condition.flag]) return false;
+            return true;
+        });
+
+        // 若无符合条件的事件，取默认事件
+        if(validEvents.length === 0) validEvents = pool;
+        
+        let normalEv=JSON.parse(JSON.stringify(validEvents[Math.floor(Math.random()*validEvents.length)]));
+        
+        // 过滤选项条件
+        if(normalEv.options){
+            normalEv.options = normalEv.options.filter(opt=>{
+                if(opt.condition?.flag && !gameState.flags[opt.condition.flag]) return false;
+                return true;
+            });
+        }
+
+        return normalEv;
+    }
+
+    // 刷新当前地点事件（优化流程）
+    function refreshCurrentEvent(){
+        if(gameState.ended) return;
+        
+        let ev=generateEventByLocation(currentLocation);
+        if(!ev) return;
+        
+        currentEventObj=ev;
+        let card=document.getElementById('eventCard');
+        
+        // 特殊事件样式
+        if(isSpecialActive) {
+            card.classList.add('special-event-card');
+            // 特殊事件提示
+            document.getElementById('branchHint').innerHTML="✨ 触发特殊事件！选择后获得额外奖励~";
+            setTimeout(()=>document.getElementById('branchHint').innerHTML="", 3000);
+        } else {
+            card.classList.remove('special-event-card');
+        }
+
+        // 更新事件内容
+        document.getElementById('eventTitle').innerHTML=ev.title;
+        document.getElementById('eventDesc').innerHTML=ev.desc;
+        
+        let container=document.getElementById('optionsContainer'); 
+        container.innerHTML="";
+
+        // 生成选项按钮
+        ev.options.forEach(opt=>{
+            let btn=document.createElement('button'); 
+            btn.className="option-btn";
+            
+            let tagSpan=document.createElement('span'); 
+            tagSpan.className="opt-tag"; 
+            tagSpan.innerText=opt.type||"成长";
+            
+            let textSpan=document.createElement('span'); 
+            textSpan.innerText=opt.text;
+            
+            btn.appendChild(tagSpan); 
+            btn.appendChild(textSpan);
+            
+            // 选项点击逻辑（优化流程，移除确认弹窗）
+            btn.onclick=()=>{ 
+                if(gameState.ended) return;
+                
+                // 连续地点加成
+                let bonus=0; 
+                if(gameState.consecutiveBonus>0 && gameState.lastLocation===currentLocation) bonus=2;
+                
+                // 应用加成
+                if(bonus>0){
+                    if(opt.effects.academic) opt.effects.academic+=bonus;
+                    if(opt.effects.social) opt.effects.social+=bonus;
+                    if(opt.effects.innovation) opt.effects.innovation+=bonus;
+                    if(opt.effects.vitality) opt.effects.vitality+=bonus;
+                    
+                    // 加成提示
+                    document.getElementById('branchHint').innerHTML=`🎁 连续地点加成+${bonus}！`;
+                    setTimeout(()=>document.getElementById('branchHint').innerHTML="", 2000);
+                }
+
+                // 应用效果
+                applyEffectsAndRecord(opt);
+
+                // 推进回合
+                gameState.actionsTaken++; 
+                gameState.switchedThisRound=false; 
+                gameState.consecutiveBonus=(gameState.lastLocation===currentLocation?gameState.consecutiveBonus+1:1);
+                gameState.lastLocation=currentLocation;
+
+                // 游戏结束判断
+                if(gameState.actionsTaken>=gameState.maxActions){ 
+                    endGame(); 
+                    return; 
+                }
+
+                // 回合节点提示（优化反馈）
+                if([3,7,10,12].includes(gameState.actionsTaken)){
+                    let totalSpecial = gameState.flags.specialEventTotal;
+                    let totalHelp = gameState.flags.helpActionCount;
+                    document.getElementById('branchHint').innerHTML=`📊 成长节点复盘！当前特殊事件触发${totalSpecial}次，帮助他人${totalHelp}次。继续加油~`;
+                    setTimeout(()=>{
+                        if(document.getElementById('branchHint').innerHTML.includes("成长节点复盘")) {
+                            document.getElementById('branchHint').innerHTML="";
+                        }
+                    },4000);
+                }
+
+                // 刷新新事件
+                refreshCurrentEvent();
+                updateStatsUI();
+                
+                // AI提示优化
+                let tips = [
+                    "回合推进！不同地点藏着不同奇遇哦~",
+                    "选择超棒！继续探索解锁更多成就吧✨",
+                    `${gameState.consecutiveBonus>1?'连续地点加成叠满！':'换个地点试试，可能有新事件~'}`,
+                    "小优发现你的【${Object.keys(gameState.stats).find(k=>gameState.stats[k]>=80)||'活力'}】属性超棒！"
+                ];
+                let randomTip = tips[Math.floor(Math.random()*tips.length)];
+                document.getElementById('aiMessage').innerHTML=randomTip;
+            };
+            
+            container.appendChild(btn);
+        });
+    }
+
+    // 切换地点规则（优化反馈）
+    function switchLocation(loc){
+        if(gameState.ended) return;
+        
+        if(gameState.switchedThisRound){ 
+            document.getElementById('branchHint').innerHTML="⚠️ 本回合已经切换过地点啦，先完成当前选择吧~";
+            setTimeout(()=>document.getElementById('branchHint').innerHTML="", 3000);
+            return; 
+        }
+        
+        if(currentLocation===loc) return;
+        
+        currentLocation=loc; 
+        gameState.switchedThisRound=true;
+        
+        refreshCurrentEvent();
+        
+        // 地点按钮样式更新
+        document.querySelectorAll('.loc-btn').forEach(btn=>{ 
+            if(btn.dataset.loc===loc) {
+                btn.classList.add('active');
+                // 地点切换动画
+                btn.animate([{transform: 'scale(1.05)'}, {transform: 'scale(1)'}], {duration: 200});
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        
+        // 地点切换提示
+        let locNames = {library:"图书馆",classroom:"教学楼",lab:"AI创新空间",activity:"青创社据点",dorm:"宿舍"};
+        let tips = [
+            `已移动到${locNames[loc]}！新事件已刷新，快来选择吧~`,
+            `${locNames[loc]}藏着专属事件哦，试试看能不能触发奇遇✨`,
+            `切换到${locNames[loc]}，本回合选择后就能推进剧情啦~`
+        ];
+        let randomTip = tips[Math.floor(Math.random()*tips.length)];
+        document.getElementById('aiMessage').innerHTML=randomTip;
+    }
+
+    // 地点名称映射
+    function getLocName(k){ 
+        const map={library:"图书馆",classroom:"教学楼",lab:"AI创新空间",activity:"青创社据点",dorm:"宿舍"}; 
+        return map[k];
+    }
+
+    // 结束游戏 + 档案&成就（优化展示）
+    function endGame(){
+        if(gameState.ended) return; 
+        gameState.ended=true;
+        
+        // 成就汇总
+        let tags=[];
+        if(gameState.achievementTags.wonderCollector) tags.push("奇遇收藏家");
+        if(gameState.achievementTags.warmCompanion) tags.push("温暖同行者");
+        if(gameState.achievementTags.academicMaster) tags.push("学业大师");
+        if(gameState.achievementTags.socialStar) tags.push("社交之星");
+        if(gameState.achievementTags.innovationGenius) tags.push("创新天才");
+        if(gameState.achievementTags.vitalityKing) tags.push("活力王者");
+        if(gameState.achievementTags.allRound) tags.push("全能学霸");
+        
+        let tagStr=tags.length?` (${tags.join("、")})`:"";
+        
+        // 最终评价（优化分级）
+        let baseEva="";
+        let {academic,social,innovation,vitality}=gameState.stats;
+        let avgScore = (academic+social+innovation+vitality)/4;
+        
+        if(avgScore>=90) baseEva="🏆 传奇学霸";
+        else if(avgScore>=80) baseEva="🌟 优秀毕业生";
+        else if(academic>=80 && innovation>=75) baseEva="🚀 科创领袖";
+        else if(social>=80) baseEva="🎉 社群之星";
+        else if(avgScore>=70) baseEva="🌱 潜力新星";
+        else baseEva="🌿 厚积薄发者";
+
+        // 最终结算展示
+        document.getElementById('eventTitle').innerHTML="🎓 毕业典礼·星徽档案";
+        document.getElementById('eventDesc').innerHTML=`
+            ${baseEva}${tagStr}<br>
+            你在${gameState.maxActions}回合中做出了属于自己的选择：<br>
+            📚 学业：${academic} | 👥 社交：${social} | 💡 创新：${innovation} | ⚡ 活力：${vitality}<br>
+            触发特殊事件${gameState.flags.specialEventTotal}次，帮助他人${gameState.flags.helpActionCount}次<br>
+            “有梦·有方向”，联通沃派永远为你喝彩！<br>
+            <button id="viewArchiveBtn" style="margin-top:12px;background:#FFBA7A;border:none;padding:6px 16px;border-radius:40px;">📖 查看成长档案</button>
+        `;
+        
+        // 结束按钮
+        document.getElementById('optionsContainer').innerHTML="<button class='option-btn' id='restartEndBtn'>🌟 重启青春</button>";
+        document.getElementById('restartEndBtn').onclick=()=>resetFullGame();
+        
+        // 查看档案按钮
+        document.getElementById('viewArchiveBtn')?.addEventListener('click',()=>{
+            let historyStr = gameState.eventHistory.map((h,idx)=>`第${h.round}回合：${h.name}（学业${h.stats.academic} 社交${h.stats.social}）`).join("\n");
+            let achievementStr = tags.length ? tags.join("、") : "暂无成就";
+            alert(`
+📜 沃派校园成长档案
+━━━━━━━━━━━━
+总回合数：${gameState.maxActions}
+最终评价：${baseEva}
+解锁成就：${achievementStr}
+特殊事件：${gameState.flags.specialEventTotal}次
+帮助他人：${gameState.flags.helpActionCount}次
+
+关键事件记录：
+${historyStr}
+
+💖 感谢参与，联通沃派伴你成长！
+            `);
+        });
+        
+        // 禁用地点按钮
+        document.querySelectorAll('.loc-btn').forEach(btn=>{
+            btn.style.pointerEvents="none";
+            btn.style.opacity="0.6";
+        });
+    }
+
+    // 完全重置（优化流程）
+    function resetFullGame(){
+        gameState={ 
+            stats:{academic:65,social:60,innovation:55,vitality:65}, 
+            actionsTaken:0,maxActions:14,ended:false, 
+            flags:{
+                libraryKindness:false, labEventCount:0, activityBusinessCount:0,
+                specialEventTotal:0, helpActionCount:0,
+                libraryCompete: false, classroomLate: false, dormGift: false,
+                activityWin: false, labFail: false,
+                lowVitalWarned: false
+            }, 
+            lastLocation:null,consecutiveBonus:0,switchedThisRound:false, 
+            achievementTags:{ 
+                wonderCollector:false, warmCompanion:false,
+                academicMaster: false, socialStar: false, 
+                innovationGenius: false, vitalityKing: false, allRound: false
+            }, 
+            eventHistory:[] 
+        };
+        
+        archivePoint=null; 
+        currentLocation="library"; 
+        gameState.switchedThisRound=false; 
+        
+        updateStatsUI(); 
+        refreshCurrentEvent(); 
+        
+        // 重置地点按钮
+        document.querySelectorAll('.loc-btn').forEach(btn=>{
+            if(btn.dataset.loc==='library') btn.classList.add('active'); 
+            else btn.classList.remove('active'); 
+            btn.style.pointerEvents="auto";
+            btn.style.opacity="1";
+        });
+        
+        // 重置提示
+        document.getElementById('aiMessage').innerHTML="✨ 青春重启！每回合可切换1次地点，连续打卡同一地点有额外加成，还有概率触发稀有奇遇哦~";
+        document.getElementById('branchHint').innerHTML="";
+    }
+
+    // 加载存档点（优化反馈）
+    function loadArchive(){
+        if(!archivePoint){ 
+            document.getElementById('branchHint').innerHTML="⚠️ 暂无存档点（第7回合自动生成）";
+            setTimeout(()=>document.getElementById('branchHint').innerHTML="", 3000);
+            return; 
+        }
+        
+        gameState=JSON.parse(JSON.stringify(archivePoint));
+        updateStatsUI(); 
+        refreshCurrentEvent(); 
+        
+        document.getElementById('aiMessage').innerHTML="📥 已回到第7回合存档点！继续书写你的校园故事吧~";
+        document.getElementById('branchHint').innerHTML="🔙 存档恢复成功，当前进度：第7回合";
+        setTimeout(()=>document.getElementById('branchHint').innerHTML="", 3000);
+    }
+
+    // 绑定UI事件（优化交互）
+    function bindEvents(){
+        // 地点按钮
+        document.querySelectorAll('.loc-btn').forEach(btn=>{
+            btn.addEventListener('click',()=>switchLocation(btn.dataset.loc));
+            // 悬浮效果
+            btn.addEventListener('mouseenter',()=>{
+                if(!btn.classList.contains('active')) btn.style.background='#FFD0B0';
+            });
+            btn.addEventListener('mouseleave',()=>{
+                if(!btn.classList.contains('active')) btn.style.background='#FEC0A8';
+            });
+        });
+        
+        // 重置按钮
+        document.getElementById('resetBtn').onclick=()=>{
+            if(confirm("🔄 确认完全重置？将清空所有进度和存档点")) {
+                resetFullGame();
+                document.getElementById('branchHint').innerHTML="✅ 游戏已重置，重新开始你的校园之旅吧！";
+                setTimeout(()=>document.getElementById('branchHint').innerHTML="", 3000);
+            }
+        };
+        
+        // 加载存档按钮
+        document.getElementById('loadArchiveBtn').onclick=()=>loadArchive();
+    }
+
+    // 开局新手引导（优化流程）
+    function initGame(){
+        resetFullGame();
+        
+        // 新手引导事件
+        let guideEvent={ 
+            title:"🌟 沃派校园·新手引导", 
+            desc:"欢迎加入联通沃派校园成长计划！\n1. 每回合可切换1次地点（图书馆/教学楼等）\n2. 选择事件会影响四维属性（学业/社交/创新/活力）\n3. 连续打卡同一地点有额外加成，概率触发稀有奇遇\n4. 第7回合自动存档，可随时恢复进度", 
+            options:[{ text:"✨ 明白啦，开始冒险", effects:{}, type:"引导" }] 
+        };
+        
+        currentEventObj=guideEvent; 
+        document.getElementById('eventTitle').innerHTML=guideEvent.title; 
+        document.getElementById('eventDesc').innerHTML=guideEvent.desc.replace(/\n/g,'<br>');
+        
+        let container=document.getElementById('optionsContainer'); 
+        container.innerHTML="";
+        
+        let btn=document.createElement('button'); 
+        btn.className="option-btn"; 
+        btn.innerText="✨ 明白啦，开始冒险"; 
+        btn.onclick=()=>{ 
+            refreshCurrentEvent(); 
+            // 新手引导完成提示
+            document.getElementById('branchHint').innerHTML="🎮 游戏开始！小优会一直陪伴你的成长~";
+            setTimeout(()=>document.getElementById('branchHint').innerHTML="", 3000);
+        };
+        
+        container.appendChild(btn);
+        updateStatsUI(); 
+        bindEvents();
+    }
+
+    // 开始游戏入口（优化动画）
+    document.getElementById('startGameBtn').addEventListener('click',()=>{
+        // 开始按钮动画
+        document.getElementById('startGameBtn').animate([
+            {transform: 'scale(0.95)'}, 
+            {transform: 'scale(1.05)'},
+            {transform: 'scale(1)'}
+        ], {duration: 300});
+        
+        // 开始界面淡出
+        document.getElementById('startScreen').style.opacity='0'; 
+        setTimeout(()=>{ 
+            document.getElementById('startScreen').style.display='none'; 
+            document.getElementById('gameWrapper').style.display='block'; 
+            // 游戏界面入场动画
+            document.getElementById('gameWrapper').animate([
+                {opacity: 0, transform: 'scale(0.95)'},
+                {opacity: 1, transform: 'scale(1)'}
+            ], {duration: 400});
+            initGame(); 
+        },400);
+    });
+</script>
+</body>
+</html>
